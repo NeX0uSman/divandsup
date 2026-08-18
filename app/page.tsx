@@ -160,134 +160,97 @@ export default function Home() {
       </div>
 
       {/* HEADER */}
-      <header 
-        className={`sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 transition-all duration-300 ${
-          isScrolled ? 'h-16 shadow-md' : 'h-16 md:h-20 shadow-sm'
+<header 
+  className={`sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 transition-all duration-300 ${
+    isScrolled ? 'h-16 shadow-md' : 'h-16 md:h-20 shadow-sm'
+  }`}
+>
+  <div className="max-w-7xl mx-auto px-4 md:px-6 h-full flex items-center justify-between">
+    {/* Logo Link with Image */}
+    <a href="#" className="flex items-center shrink-0">
+      <img
+        src="/logo.webp" 
+        alt="Diving & Support - Szkoła Nurkowania Poznań" 
+        className={`w-auto object-contain transition-all duration-300 ${
+          isScrolled ? 'h-9 md:h-10' : 'h-10 md:h-12'
+        }`}
+      />
+    </a>
+
+    {/* Desktop Navigation */}
+    <nav className="hidden lg:flex items-center gap-6 xl:gap-8 font-semibold text-sm xl:text-base text-[#0B2545]">
+      <a href="#kursy" className="hover:text-[#00A8E8] transition-colors whitespace-nowrap">Oferta Kursów</a>
+      <a href="#bezpieczenstwo" className="hover:text-[#00A8E8] transition-colors whitespace-nowrap">Bezpieczeństwo</a>
+      <a href="#blog" className="hover:text-[#00A8E8] transition-colors whitespace-nowrap">Poradnik & Blog</a>
+      <a href="#opinie" className="hover:text-[#00A8E8] transition-colors whitespace-nowrap">Opinie</a>
+      <a href="#faq" className="hover:text-[#00A8E8] transition-colors whitespace-nowrap">FAQ</a>
+    </nav>
+
+    <div className="flex items-center gap-2">
+      <a 
+        href="tel:+48600000000" 
+        className={`bg-[#00A8E8] text-white font-bold rounded-xl hover:bg-[#0090C7] transition-all shadow-sm flex items-center gap-1.5 sm:gap-2 shrink-0 ${
+          isScrolled ? 'px-3 py-1.5 text-xs md:px-4 md:py-2 md:text-sm' : 'px-3.5 py-2 text-xs md:px-5 md:py-2.5 md:text-sm'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 md:px-6 h-full flex items-center justify-between">
-          <a href="#" className="flex items-center gap-2.5 sm:gap-3 shrink-0">
-            <div className={`bg-[#00A8E8] text-white font-black rounded-xl flex items-center justify-center transition-all duration-300 ${
-              isScrolled ? 'w-9 h-9 text-base md:w-10 md:h-10 md:text-lg' : 'w-10 h-10 text-lg md:w-12 md:h-12 md:text-xl'
-            }`}>
-              DS
-            </div>
-            <div>
-              <div className={`font-black tracking-tight text-[#0B2545] leading-none transition-all duration-300 ${
-                isScrolled ? 'text-base md:text-lg' : 'text-base sm:text-lg md:text-xl'
-              }`}>
-                DIVING & SUPPORT
-              </div>
-              <div className="text-[9px] sm:text-[10px] font-bold text-slate-500 tracking-wider uppercase mt-0.5">
-                Szkoła Nurkowania Poznań
-              </div>
-            </div>
-          </a>
+        <Phone size={15} />
+        <span className="whitespace-nowrap">Kontakt</span>
+      </a>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-6 xl:gap-8 font-semibold text-sm xl:text-base text-[#0B2545]">
-            <a href="#kursy" className="hover:text-[#00A8E8] transition-colors whitespace-nowrap">Oferta Kursów</a>
-            <a href="#bezpieczenstwo" className="hover:text-[#00A8E8] transition-colors whitespace-nowrap">Bezpieczeństwo</a>
-            <a href="#blog" className="hover:text-[#00A8E8] transition-colors whitespace-nowrap">Poradnik & Blog</a>
-            <a href="#opinie" className="hover:text-[#00A8E8] transition-colors whitespace-nowrap">Opinie</a>
-            <a href="#faq" className="hover:text-[#00A8E8] transition-colors whitespace-nowrap">FAQ</a>
-          </nav>
-
-          <div className="flex items-center gap-2">
-            <a 
-              href="tel:+48600000000" 
-              className={`bg-[#00A8E8] text-white font-bold rounded-xl hover:bg-[#0090C7] transition-all shadow-sm flex items-center gap-1.5 sm:gap-2 shrink-0 ${
-                isScrolled ? 'px-3 py-1.5 text-xs md:px-4 md:py-2 md:text-sm' : 'px-3.5 py-2 text-xs md:px-5 md:py-2.5 md:text-sm'
-              }`}
-            >
-              <Phone size={15} />
-              <span className="whitespace-nowrap">Kontakt</span>
-            </a>
-
-            {/* Mobile Menu Toggle Button with Animated Icon Swap */}
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg lg:hidden text-slate-700 hover:bg-slate-100 transition-colors focus:outline-none overflow-hidden relative"
-              aria-label="Toggle mobile menu"
-            >
-              <AnimatePresence mode="wait" initial={false}>
-                {mobileMenuOpen ? (
-                  <motion.div
-                    key="close"
-                    initial={{ rotate: -90, opacity: 0, scale: 0.5 }}
-                    animate={{ rotate: 0, opacity: 1, scale: 1 }}
-                    exit={{ rotate: 90, opacity: 0, scale: 0.5 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <X size={24} />
-                  </motion.div>
-                ) : (
-                  <motion.div
-                    key="menu"
-                    initial={{ rotate: 90, opacity: 0, scale: 0.5 }}
-                    animate={{ rotate: 0, opacity: 1, scale: 1 }}
-                    exit={{ rotate: -90, opacity: 0, scale: 0.5 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <Menu size={24} />
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile Navigation Drawer */}
-        <AnimatePresence>
-          {mobileMenuOpen && (
+      {/* Mobile Menu Toggle Button */}
+      <button
+        onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+        className="p-2 rounded-lg lg:hidden text-slate-700 hover:bg-slate-100 transition-colors focus:outline-none overflow-hidden relative"
+        aria-label="Toggle mobile menu"
+      >
+        <AnimatePresence mode="wait" initial={false}>
+          {mobileMenuOpen ? (
             <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.25, ease: 'easeInOut' }}
-              className="lg:hidden bg-white border-b border-slate-200 overflow-hidden px-6 py-4 shadow-lg"
+              key="close"
+              initial={{ rotate: -90, opacity: 0, scale: 0.5 }}
+              animate={{ rotate: 0, opacity: 1, scale: 1 }}
+              exit={{ rotate: 90, opacity: 0, scale: 0.5 }}
+              transition={{ duration: 0.2 }}
             >
-              <nav className="flex flex-col gap-3 font-semibold text-sm text-[#0B2545]">
-                <a 
-                  href="#kursy" 
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="py-1.5 hover:text-[#00A8E8] transition-colors"
-                >
-                  Oferta Kursów
-                </a>
-                <a 
-                  href="#bezpieczenstwo" 
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="py-1.5 hover:text-[#00A8E8] transition-colors"
-                >
-                  Bezpieczeństwo
-                </a>
-                <a 
-                  href="#blog" 
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="py-1.5 hover:text-[#00A8E8] transition-colors"
-                >
-                  Poradnik & Blog
-                </a>
-                <a 
-                  href="#opinie" 
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="py-1.5 hover:text-[#00A8E8] transition-colors"
-                >
-                  Opinie
-                </a>
-                <a 
-                  href="#faq" 
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="py-1.5 hover:text-[#00A8E8] transition-colors"
-                >
-                  FAQ
-                </a>
-              </nav>
+              <X size={24} />
+            </motion.div>
+          ) : (
+            <motion.div
+              key="menu"
+              initial={{ rotate: 90, opacity: 0, scale: 0.5 }}
+              animate={{ rotate: 0, opacity: 1, scale: 1 }}
+              exit={{ rotate: -90, opacity: 0, scale: 0.5 }}
+              transition={{ duration: 0.2 }}
+            >
+              <Menu size={24} />
             </motion.div>
           )}
         </AnimatePresence>
-      </header>
+      </button>
+    </div>
+  </div>
+
+  {/* Mobile Navigation Drawer */}
+  <AnimatePresence>
+    {mobileMenuOpen && (
+      <motion.div
+        initial={{ opacity: 0, height: 0 }}
+        animate={{ opacity: 1, height: 'auto' }}
+        exit={{ opacity: 0, height: 0 }}
+        transition={{ duration: 0.25, ease: 'easeInOut' }}
+        className="lg:hidden bg-white border-b border-slate-200 overflow-hidden px-6 py-4 shadow-lg"
+      >
+        <nav className="flex flex-col gap-3 font-semibold text-sm text-[#0B2545]">
+          <a href="#kursy" onClick={() => setMobileMenuOpen(false)} className="py-1.5 hover:text-[#00A8E8] transition-colors">Oferta Kursów</a>
+          <a href="#bezpieczenstwo" onClick={() => setMobileMenuOpen(false)} className="py-1.5 hover:text-[#00A8E8] transition-colors">Bezpieczeństwo</a>
+          <a href="#blog" onClick={() => setMobileMenuOpen(false)} className="py-1.5 hover:text-[#00A8E8] transition-colors">Poradnik & Blog</a>
+          <a href="#opinie" onClick={() => setMobileMenuOpen(false)} className="py-1.5 hover:text-[#00A8E8] transition-colors">Opinie</a>
+          <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="py-1.5 hover:text-[#00A8E8] transition-colors">FAQ</a>
+        </nav>
+      </motion.div>
+    )}
+  </AnimatePresence>
+</header>
 
       {/* HERO SECTION */}
       <section className="relative bg-gradient-to-b from-sky-100/70 via-blue-50/50 to-slate-50 py-12 md:py-24 border-b border-slate-200 overflow-hidden">
